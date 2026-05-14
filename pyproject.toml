@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inky-emulator"
+version = "0.1.0"
+description = "Local emulator for Pimoroni Inky e-ink displays (pHAT, wHAT, Impression)"
+requires-python = ">=3.8"
+dependencies = [
+    "Pillow>=9.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inky_emulator*"]
