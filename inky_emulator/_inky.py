@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime
+
 from PIL import Image
 
 from ._display import EmulatorWindow
@@ -22,13 +23,13 @@ _COLOUR_RGB: dict[str, dict[int, tuple[int, int, int]]] = {
         2: (225, 200, 0),
     },
     "multi": {
-        0: (0, 0, 0),        # BLACK
+        0: (0, 0, 0),  # BLACK
         1: (255, 255, 255),  # WHITE
-        2: (0, 128, 50),     # GREEN
-        3: (30, 100, 220),   # BLUE
-        4: (220, 0, 0),      # RED
-        5: (230, 200, 0),    # YELLOW
-        6: (220, 120, 0),    # ORANGE
+        2: (0, 128, 50),  # GREEN
+        3: (30, 100, 220),  # BLUE
+        4: (220, 0, 0),  # RED
+        5: (230, 200, 0),  # YELLOW
+        6: (220, 120, 0),  # ORANGE
         7: (255, 255, 255),  # CLEAN
     },
 }
@@ -120,7 +121,9 @@ class InkyPHAT(_InkyBase):
 
     def __init__(self, colour: str = "black") -> None:
         if colour not in ("black", "red", "yellow"):
-            raise ValueError(f"Unknown colour {colour!r}. Valid: 'black', 'red', 'yellow'")
+            raise ValueError(
+                f"Unknown colour {colour!r}. Valid: 'black', 'red', 'yellow'"
+            )
         super().__init__(
             colour=colour,
             width=self.WIDTH,
@@ -144,7 +147,9 @@ class InkyWHAT(_InkyBase):
 
     def __init__(self, colour: str = "black") -> None:
         if colour not in ("black", "red", "yellow"):
-            raise ValueError(f"Unknown colour {colour!r}. Valid: 'black', 'red', 'yellow'")
+            raise ValueError(
+                f"Unknown colour {colour!r}. Valid: 'black', 'red', 'yellow'"
+            )
         super().__init__(
             colour=colour,
             width=self.WIDTH,

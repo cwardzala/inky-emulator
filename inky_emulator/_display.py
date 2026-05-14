@@ -14,9 +14,9 @@ _ENV_SCALE = int(os.environ.get("INKY_EMULATOR_SCALE", "0")) or None
 
 
 class EmulatorWindow:
-    """Spawns a display-server subprocess (Tkinter on its main thread) and pipes frames to it."""
+    """Spawns a display-server subprocess and pipes rendered frames to it via stdin."""
 
-    _registry: dict = {}
+    _registry: dict[str, "EmulatorWindow"] = {}
     _lock = threading.Lock()
 
     @classmethod
@@ -27,7 +27,7 @@ class EmulatorWindow:
         height: int,
         scale: int,
         title: str,
-    ) -> "EmulatorWindow":
+    ) -> EmulatorWindow:
         with cls._lock:
             inst = cls._registry.get(key)
             if inst is None or not inst.alive:
@@ -43,11 +43,17 @@ class EmulatorWindow:
 
         self._proc = subprocess.Popen(
             [
-                sys.executable, "-m", "inky_emulator._display_server",
-                "--width", str(width),
-                "--height", str(height),
-                "--scale", str(scale),
-                "--title", title,
+                sys.executable,
+                "-m",
+                "inky_emulator._display_server",
+                "--width",
+                str(width),
+                "--height",
+                str(height),
+                "--scale",
+                str(scale),
+                "--title",
+                title,
             ],
             stdin=subprocess.PIPE,
         )
@@ -56,7 +62,7 @@ class EmulatorWindow:
     def alive(self) -> bool:
         return self._proc is not None and self._proc.poll() is None
 
-    def push(self, image: Image.Image, border_rgb: tuple, status: str) -> None:
+    def push(self, image: Image.Image, border_rgb: tuple[int, int, int], status: str) -> None:
         """Send a frame to the display server. Non-blocking."""
         if not self.alive:
             return

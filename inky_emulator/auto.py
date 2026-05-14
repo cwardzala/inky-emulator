@@ -26,12 +26,13 @@ def auto(display: str | None = None) -> object:
     if not spec:
         try:
             from inky.auto import auto as _hw_auto
+
             return _hw_auto()
-        except ImportError:
+        except ImportError as exc:
             raise RuntimeError(
                 "INKY_DISPLAY is not set and the inky library is not installed.\n"
                 + _HELP
-            )
+            ) from exc
 
     parts = [p.strip() for p in spec.lower().split(":", 1)]
     kind = parts[0]

@@ -2,6 +2,7 @@
 Display server — run as a subprocess by EmulatorWindow.
 Reads length-prefixed pickled frames from stdin, renders them in Tkinter.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -26,6 +27,7 @@ def main() -> None:
 
     try:
         import tkinter as tk
+
         from PIL import Image, ImageTk
     except ImportError as exc:
         print(f"[inky-emulator] display server unavailable: {exc}", file=sys.stderr)
@@ -34,7 +36,9 @@ def main() -> None:
     sw = args.width * args.scale
     sh = args.height * args.scale
     mono = "Menlo" if platform.system() == "Darwin" else "Courier"
-    frame_queue: queue.Queue = queue.Queue(maxsize=4)
+    frame_queue: queue.Queue[tuple[bytes, tuple[int, int, int], str]] = queue.Queue(
+        maxsize=4
+    )
 
     def reader() -> None:
         stdin = sys.stdin.buffer
@@ -83,7 +87,7 @@ def main() -> None:
         bg="#1a1a2e",
     ).pack(pady=(0, 8))
 
-    photo_ref: list = [None]
+    photo_ref: list[object] = [None]
 
     def poll() -> None:
         try:
@@ -94,14 +98,16 @@ def main() -> None:
             r, g, b = border_rgb
             canvas.delete("all")
             canvas.create_rectangle(
-                0, 0,
+                0,
+                0,
                 sw + _BORDER_PX * 2,
                 sh + _BORDER_PX * 2,
                 fill=f"#{r:02x}{g:02x}{b:02x}",
                 outline="",
             )
             canvas.create_image(
-                _BORDER_PX, _BORDER_PX,
+                _BORDER_PX,
+                _BORDER_PX,
                 anchor=tk.NW,
                 image=photo_ref[0],
             )
